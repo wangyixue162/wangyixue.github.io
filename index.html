@@ -3,26 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name | Data Science Portfolio</title>
+  <title>Yixue Wang | Personal Website</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
-      max-width: 680px;
-      margin: 64px auto;
-      padding: 0 24px;
-      font-family: system-ui, sans-serif;
-      line-height: 1.6;
-      color: #202a33;
+      margin: 0;
+      background: #faf9f6;
+      color: #23313b;
+      font: 17px/1.65 system-ui, sans-serif;
     }
-    h1, h2 { color: #326b87; }
+
+    .banner {
+      display: grid;
+      align-items: end;
+      min-height: 240px;
+      color: white;
+      background:
+        linear-gradient(transparent, rgba(15, 32, 43, .85)),
+        url("./banner.jpg") center / cover no-repeat,
+        #326b87;
+    }
+
+    .container {
+      width: min(1040px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .banner h1 {
+      margin: 0 0 24px;
+      font: 600 clamp(2rem, 5vw, 3.5rem) Georgia, serif;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 48px;
+      padding-block: 48px;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      max-width: 230px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    aside p, article p { margin: 0 0 14px; }
+
+    h2 {
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d6dedf;
+      font: 600 1.55rem Georgia, serif;
+    }
+
+    h3 { margin: 16px 0 4px; font-size: 1.05rem; }
+    section + section { margin-top: 28px; }
+    a { color: #245d78; }
+
+    @media (max-width: 700px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 28px;
+      }
+
+      .banner { min-height: 180px; }
+    }
   </style>
 </head>
 <body>
-  <h1>WANG YIXUE</h1>
-  <p>M.S. in Data Science student at Northeastern University.</p>
+  <header class="banner">
+    <div class="container">
+      <h1>Yixue Wang</h1>
+    </div>
+  </header>
 
-  <h2>Projects</h2>
-  <h3>LendingClub Loan Default Analysis</h3>
-  <p>Analyzed how loan grade, debt-to-income ratio, annual income,
-     and loan purpose relate to default rates.</p>
+  <main class="container">
+    <aside aria-label="Profile">
+      <img class="profile-photo" src="./profile.jpg" alt="Portrait of Yixue Wang">
+      <h3>Data Science Graduate Student</h3>
+      <p>Northeastern University<br>Boston, MA</p>
+      <a href="https://github.com/wangyixue162">GitHub</a>
+    </aside>
+
+    <article>
+      <section>
+        <h2>About Me</h2>
+        <p>
+          I am pursuing an M.S. in Data Science at Northeastern University.
+          My interests include statistical modeling, data visualization,
+          and game analytics.
+        </p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <p><strong>Northeastern University</strong><br>M.S. in Data Science</p>
+        <p>
+          <strong>Case Western Reserve University</strong><br>
+          B.S. in Applied Mathematics, minor in Statistics
+        </p>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <h3>LendingClub Loan Default Analysis</h3>
+        <p>
+          Compared default rates by loan grade, debt-to-income ratio,
+          annual income, and loan purpose.
+        </p>
+
+        <h3>Quantum Gate Noise Simulation</h3>
+        <p>
+          Used Qiskit to compare how different noise models affect the
+          fidelity of a four-qubit Mølmer–Sørensen gate.
+        </p>
+      </section>
+    </article>
+  </main>
 </body>
 </html>
